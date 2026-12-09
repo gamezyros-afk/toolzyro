@@ -257,13 +257,8 @@
       });
     }
     var y = TZ.$('#year'); if (y) y.textContent = new Date().getFullYear();
-    var els = TZ.$$('.reveal');
-    if ('IntersectionObserver' in root && els.length) {
-      var io = new IntersectionObserver(function (en) {
-        en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.08 });
-      els.forEach(function (el) { io.observe(el); });
-    } else { els.forEach(function (el) { el.classList.add('in'); }); }
+    /* Reveal animations are disabled in the performance stylesheet.
+       Avoid observing elements that are already visible. */
   }
 
   doc.addEventListener('DOMContentLoaded', function () {

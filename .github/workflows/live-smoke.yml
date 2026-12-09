@@ -1,0 +1,143 @@
+name: Toolzyro live smoke tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test deployed website and all 15 tools
+        env:
+          BASE_URL: https://toolzyro.pages.dev
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+
+          const base = process.env.BASE_URL.replace(/\/$/, '');
+          const slugs = [
+            'stylish-name-generator',
+            'couple-name-generator',
+            'friendship-compatibility-calculator',
+            'birthday-greeting-card-generator',
+            'funny-caption-generator',
+            'instagram-bio-generator',
+            'hashtag-generator',
+            'youtube-title-generator',
+            'youtube-description-generator',
+            'reel-hook-generator',
+            'thumbnail-size-calculator',
+            'image-resizer',
+            'image-compressor',
+            'gst-calculator',
+            'profit-margin-calculator'
+          ];
+
+          const browser = await chromium.launch({ headless: true });
+          const failures = [];
+          const results = [];
+          const tinyPng = Buffer.from(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l1sAAAAASUVORK5CYII=',
+            'base64'
+          );
+
+          try {
+            const request = await browser.newPage();
+            const home = await request.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+            assert.equal(home.status(), 200, 'homepage must return HTTP 200');
+            const securityHeaders = await home.allHeaders();
+            for (const header of ['x-content-type-options', 'x-frame-options', 'referrer-policy']) {
+              assert.ok(securityHeaders[header], 'missing security header: ' + header);
+            }
+            const sitemap = await request.goto(base + '/sitemap.xml', { waitUntil: 'domcontentloaded' });
+            assert.equal(sitemap.status(), 200, 'sitemap.xml must return HTTP 200');
+            const sitemapText = await sitemap.text();
+            assert.ok((sitemapText.match(/<loc>/g) || []).length >= 20, 'sitemap should contain the site URLs');
+
+            for (const slug of slugs) {
+              const page = await browser.newPage();
+              const pageErrors = [];
+              page.on('pageerror', error => pageErrors.push(error.message));
+              try {
+                const response = await page.goto(base + '/tools/' + slug, {
+                  waitUntil: 'domcontentloaded',
+                  timeout: 30000
+                });
+                assert.equal(response.status(), 200, slug + ' must return HTTP 200');
+                assert.ok(await page.title(), slug + ' must have a title');
+                assert.ok(await page.locator('h1').count(), slug + ' must have an H1');
+                assert.ok(await page.locator('#btn-generate').count(), slug + ' must have Generate button');
+
+                const toolScripts = await page.locator('script[src]').evaluateAll(nodes =>
+                  nodes.map(node => node.getAttribute('src')).filter(src => src && src.includes('/assets/js/'))
+                );
+                assert.ok(toolScripts.length, slug + ' must load its local JavaScript');
+
+                for (const input of await page.locator('input, textarea, select').all()) {
+                  const type = await input.getAttribute('type') || '';
+                  if (type === 'file') {
+                    await input.setInputFiles({ name: 'smoke.png', mimeType: 'image/png', buffer: tinyPng });
+                  } else if (type === 'checkbox' || type === 'radio') {
+                    if (await input.isVisible() && await input.isEnabled()) {
+                      if (type === 'checkbox') await input.check().catch(() => {});
+                    }
+                  } else if (type === 'hidden' || type === 'button' || type === 'submit' || type === 'range' || type === 'color') {
+                    continue;
+                  } else if (await input.isVisible() && await input.isEnabled()) {
+                    if (await input.evaluate(el => el.tagName.toLowerCase()) === 'select') {
+                      const value = await input.locator('option').evaluateAll(options =>
+                        options.map(option => option.value).find(value => value !== '')
+                      );
+                      if (value !== undefined) await input.selectOption(value).catch(() => {});
+                    } else {
+                      await input.fill(type === 'number' ? '100' : 'Smoke test').catch(() => {});
+                    }
+                  }
+                }
+
+                await page.locator('#btn-generate').click({ timeout: 8000 });
+                await page.waitForTimeout(300);
+                await page.locator('#btn-reset').click({ timeout: 5000 }).catch(() => {});
+                assert.deepEqual(pageErrors, [], slug + ' JavaScript runtime errors: ' + pageErrors.join('; '));
+                results.push({ slug, status: 'PASS' });
+              } catch (error) {
+                failures.push({ slug, error: error.message });
+                results.push({ slug, status: 'FAIL', error: error.message });
+              } finally {
+                await page.close();
+              }
+            }
+
+            for (const slug of slugs) {
+              const legacy = await request.goto(base + '/' + slug + '.html', {
+                waitUntil: 'domcontentloaded',
+                timeout: 20000
+              }).catch(error => null);
+              if (!legacy || !legacy.url().includes('/tools/' + slug)) {
+                failures.push({ slug: 'redirect:' + slug, error: 'legacy URL did not resolve to canonical /tools/ URL' });
+              }
+            }
+
+            console.log(JSON.stringify({ tested: slugs.length, results, failures }, null, 2));
+            assert.equal(failures.length, 0, failures.map(item => item.slug + ': ' + item.error).join('\n'));
+          } finally {
+            await browser.close();
+          }
+          NODE

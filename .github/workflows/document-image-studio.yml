@@ -48,6 +48,14 @@ jobs:
             const pdfDownload=page.waitForEvent('download');
             await page.locator('#ip-make').click();
             assert.match((await pdfDownload).suggestedFilename(),/\.pdf$/i);
+            await page.getByRole('tab',{name:'PDF Editor'}).click();
+            const pdfBase64=await page.evaluate(async()=>{const pdf=await PDFLib.PDFDocument.create();pdf.addPage([300,400]);return btoa(String.fromCharCode(...await pdf.save()));});
+            await page.locator('#pe-file').setInputFiles({name:'sample.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdfBase64,'base64')});
+            await page.getByText('1 PDF page(s) opened.').waitFor({timeout:30000});
+            assert.equal(await page.locator('#pe-list img').count(),1);
+            const editedDownload=page.waitForEvent('download');
+            await page.locator('#pe-save').click();
+            assert.match((await editedDownload).suggestedFilename(),/\.pdf$/i);
             await page.getByRole('tab',{name:'Image Converter'}).click();
             await page.locator('#ic-file').setInputFiles({name:'tiny.png',mimeType:'image/png',buffer:png});
             const imageDownload=page.waitForEvent('download');

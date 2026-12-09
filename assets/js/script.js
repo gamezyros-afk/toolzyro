@@ -188,7 +188,7 @@
     var slugs = TZ.getRecent();
     var tools = slugs.map(function (s) { return root.TZ_TOOLS.filter(function (t) { return t.slug === s; })[0]; }).filter(Boolean).slice(0, 4);
     if (!tools.length) {
-      grid.innerHTML = '<div class="empty">You have not used any tool yet. Tools you open will appear here so you can jump back quickly. This list is stored only in your browser.</div>';
+      /* Empty state is present in the initial HTML to avoid a post-load layout shift. */
       return;
     }
     grid.innerHTML = tools.map(cardHtml).join('');

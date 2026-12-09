@@ -249,6 +249,16 @@
 
   /* ---------- Nav, reveal, year ---------- */
   function initChrome() {
+    var logo = TZ.$('.logo');
+    if (logo && !logo.querySelector('.india-flag')) {
+      var flag = doc.createElement('span');
+      flag.className = 'india-flag';
+      flag.setAttribute('role', 'img');
+      flag.setAttribute('aria-label', 'Indian national flag');
+      flag.title = 'Proudly Indian';
+      flag.innerHTML = '<svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="36" height="8" fill="#FF9933"/><rect y="8" width="36" height="8" fill="#FFFFFF"/><rect y="16" width="36" height="8" fill="#138808"/><circle cx="18" cy="12" r="3.35" fill="none" stroke="#000080" stroke-width=".65"/><circle cx="18" cy="12" r=".55" fill="#000080"/><g stroke="#000080" stroke-width=".35">' + Array.from({length:24}, function(_, i) { var a=i*Math.PI/12, x1=18+Math.cos(a)*.7, y1=12+Math.sin(a)*.7, x2=18+Math.cos(a)*3.1, y2=12+Math.sin(a)*3.1; return '<line x1="'+x1.toFixed(2)+'" y1="'+y1.toFixed(2)+'" x2="'+x2.toFixed(2)+'" y2="'+y2.toFixed(2)+'"/>'; }).join('') + '</g></svg>';
+      logo.appendChild(flag);
+    }
     var tgl = TZ.$('.nav-toggle'), links = TZ.$('.nav-links');
     if (tgl && links) {
       tgl.addEventListener('click', function () {

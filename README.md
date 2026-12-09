@@ -2,6 +2,9 @@
 
 Premium free online tools website. Pure **HTML5 + CSS3 + Vanilla JavaScript**: no framework, no backend, no paid API, no login. It is 100% static and works on GitHub and Cloudflare Pages free hosting.
 
+
+> **Repository snapshot note (December 2026):** The current `main` branch contains the published static HTML/CSS/JavaScript files. The `build/` source directory and `tests/e2e.py` referenced in older documentation are not present in this repository snapshot. `TEST-REPORT.md` records a previous 145-check run; it is not a runnable test suite in this branch. For current edits, update the canonical files under `tools/` and `assets/` directly.
+
 ## The 15 tools
 
 | # | Tool | Page |

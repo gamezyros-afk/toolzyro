@@ -2,6 +2,9 @@
 
 You need: a free GitHub account and a free Cloudflare account. No server, no build tool and no paid plan.
 
+
+> **Repository snapshot note (December 2026):** The current `main` branch contains the published static HTML/CSS/JavaScript files. The `build/` source directory and `tests/e2e.py` referenced in older documentation are not present in this repository snapshot. `TEST-REPORT.md` records a previous 145-check run; it is not a runnable test suite in this branch. For current edits, update the canonical files under `tools/` and `assets/` directly.
+
 ## Step 0: Set your real domain and email (recommended before uploading)
 
 The site ships with placeholders so that it works immediately. Replace them with your final values:

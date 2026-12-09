@@ -225,3 +225,6 @@ td{color:var(--muted)}
   .panel{padding:18px}
   .btn{flex:1 1 auto}
 }
+
+/* Hide empty ad placeholders until approved ad units are configured. */
+.ad-slot:empty { display: none; }

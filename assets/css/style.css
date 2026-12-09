@@ -228,3 +228,18 @@ td{color:var(--muted)}
 
 /* Hide empty ad placeholders until approved ad units are configured. */
 .ad-slot:empty { display: none; }
+
+
+/* Performance: keep content visible and stationary during initial render.
+   This avoids entrance animations moving cards as they enter the viewport. */
+.reveal,
+.reveal.in{
+  opacity:1;
+  transform:none;
+  transition:none;
+}
+@media (max-width: 767px){
+  .orb{animation:none;filter:blur(36px)}
+  .site-header{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .panel{-webkit-backdrop-filter:none;backdrop-filter:none}
+}

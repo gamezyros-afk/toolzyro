@@ -4,6 +4,17 @@
   var TZ = (root.TZ = root.TZ || {});
   var doc = root.document;
 
+
+  /* ---------- Google AdSense site verification ---------- */
+  (function () {
+    if (!doc || doc.querySelector('script[src*="ca-pub-4792747133860500"]')) return;
+    var adsTag = doc.createElement('script');
+    adsTag.async = true;
+    adsTag.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4792747133860500';
+    adsTag.crossOrigin = 'anonymous';
+    (doc.head || doc.documentElement).appendChild(adsTag);
+  }());
+
   /* ---------- Google Analytics 4 ---------- */
   (function () {
     var measurementId = 'G-HW4WGYN2WT';

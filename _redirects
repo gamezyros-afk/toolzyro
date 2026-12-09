@@ -1,0 +1,16 @@
+# Redirect legacy root-level tool pages to their canonical /tools/ URLs
+/stylish-name-generator.html /tools/stylish-name-generator 301
+/couple-name-generator.html /tools/couple-name-generator 301
+/friendship-compatibility-calculator.html /tools/friendship-compatibility-calculator 301
+/birthday-greeting-card-generator.html /tools/birthday-greeting-card-generator 301
+/funny-caption-generator.html /tools/funny-caption-generator 301
+/instagram-bio-generator.html /tools/instagram-bio-generator 301
+/hashtag-generator.html /tools/hashtag-generator 301
+/youtube-title-generator.html /tools/youtube-title-generator 301
+/youtube-description-generator.html /tools/youtube-description-generator 301
+/reel-hook-generator.html /tools/reel-hook-generator 301
+/thumbnail-size-calculator.html /tools/thumbnail-size-calculator 301
+/image-resizer.html /tools/image-resizer 301
+/image-compressor.html /tools/image-compressor 301
+/gst-calculator.html /tools/gst-calculator 301
+/profit-margin-calculator.html /tools/profit-margin-calculator 301

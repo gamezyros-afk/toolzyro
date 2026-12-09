@@ -13,7 +13,7 @@ permissions:
 jobs:
   technical-seo:
     name: Technical SEO and PageSpeed audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Set up Node.js

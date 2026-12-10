@@ -290,6 +290,17 @@
       }
       updateLiveClock();
       root.setInterval(updateLiveClock, 1000);
+
+      /* Small animated Spider-Man mascot beside the live clock. */
+      if (!TZ.$('.clock-spidey', nav)) {
+        var spidey = doc.createElement('span');
+        spidey.className = 'clock-spidey';
+        spidey.setAttribute('role', 'img');
+        spidey.setAttribute('aria-label', 'Animated Spider-Man mascot');
+        spidey.title = 'Friendly neighbourhood Spider-Man';
+        spidey.innerHTML = '<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="spidey-web" d="M24 0V12M24 2L16 12M24 2L32 12"/><path class="spidey-line" d="M24 10L24 18"/><path class="spidey-arm" d="M17 27L7 36L3 31M31 27L41 36L45 31"/><path class="spidey-body" d="M17 25Q24 21 31 25L34 41L29 44H19L14 41Z"/><path class="spidey-leg" d="M19 41L15 52L9 54M29 41L33 52L39 54"/><path class="spidey-head" d="M24 9C15 9 11 16 12 23C13 30 18 34 24 34C30 34 35 30 36 23C37 16 33 9 24 9Z"/><path class="spidey-eye" d="M15 21Q19 16 22 21L20 26Q17 27 15 21ZM26 21Q29 16 33 21Q31 27 28 26Z"/><path class="spidey-mark" d="M24 28L21 31L24 30L27 31Z"/></svg>';
+        clock.insertAdjacentElement('afterend', spidey);
+      }
     }
     /* Reveal animations are disabled in the performance stylesheet.
        Avoid observing elements that are already visible. */

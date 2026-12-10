@@ -70,8 +70,16 @@ jobs:
             }
             const sitemap = await request.goto(base + '/sitemap.xml', { waitUntil: 'domcontentloaded' });
             assert.equal(sitemap.status(), 200, 'sitemap.xml must return HTTP 200');
+            const sitemapHeaders = await sitemap.allHeaders();
+            assert.match(sitemapHeaders['content-type'] || '', /(?:application|text)\\/(?:xml|rss\\+xml)/i, 'sitemap must be served with an XML content type');
             const sitemapText = await sitemap.text();
             assert.ok((sitemapText.match(/<loc>/g) || []).length >= 20, 'sitemap should contain the site URLs');
+            const sitemapXml = await request.evaluate(xml => {
+              const parsed = new DOMParser().parseFromString(xml, 'application/xml');
+              return { root: parsed.documentElement?.localName, errors: parsed.getElementsByTagName('parsererror').length };
+            }, sitemapText);
+            assert.equal(sitemapXml.root, 'urlset', 'sitemap XML root must be urlset');
+            assert.equal(sitemapXml.errors, 0, 'sitemap XML must parse without errors');
 
             for (const slug of slugs) {
               const page = await browser.newPage();

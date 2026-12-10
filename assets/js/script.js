@@ -267,6 +267,31 @@
       });
     }
     var y = TZ.$('#year'); if (y) y.textContent = new Date().getFullYear();
+
+    /* ---------- Live India date and clock ---------- */
+    var nav = TZ.$('.nav');
+    if (nav && !TZ.$('#tz-live-clock', nav)) {
+      var clock = doc.createElement('div');
+      clock.id = 'tz-live-clock';
+      clock.className = 'live-clock';
+      clock.setAttribute('role', 'group');
+      clock.setAttribute('aria-label', 'Current date and time in India');
+      clock.innerHTML = '<span class="live-clock-date"></span><span class="live-clock-time"></span><span class="live-clock-zone">IST</span>';
+      nav.appendChild(clock);
+      var dateNode = TZ.$('.live-clock-date', clock);
+      var timeNode = TZ.$('.live-clock-time', clock);
+      var dateFormat = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
+      var timeFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+      function updateLiveClock() {
+        var now = new Date();
+        dateNode.textContent = dateFormat.format(now);
+        timeNode.textContent = timeFormat.format(now);
+        clock.setAttribute('datetime', now.toISOString());
+      }
+      updateLiveClock();
+      root.setInterval(updateLiveClock, 1000);
+
+    }
     /* Reveal animations are disabled in the performance stylesheet.
        Avoid observing elements that are already visible. */
   }

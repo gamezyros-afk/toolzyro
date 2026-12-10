@@ -55,7 +55,7 @@ p{margin:0 0 1em;color:var(--muted)}
 /* Header */
 .site-header{position:sticky;top:0;z-index:100;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(6,10,26,.72);border-bottom:1px solid var(--border)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:#fff;letter-spacing:-.03em}
+.logo{position:relative;padding-right:36px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:#fff;letter-spacing:-.03em}
 .logo:hover{color:#fff}
 .logo-mark{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(47,107,255,.7)}
 .logo-mark svg{width:20px;height:20px;color:#fff}
@@ -245,7 +245,18 @@ td{color:var(--muted)}
 }
 
 /* Indian tricolour beside the brand: subtle, lightweight CSS animation. */
-.logo .india-flag{display:inline-block;width:32px;height:22px;margin-left:2px;vertical-align:middle;transform-origin:left center;animation:india-flag-wave 3s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28));}
+.logo .india-flag{position:absolute;right:0;top:calc(50% - 11px);display:inline-block;width:32px;height:22px;margin:0;vertical-align:middle;transform-origin:left center;animation:india-flag-wave 3s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28));}
 .india-flag svg{display:block;width:100%;height:100%;border-radius:2px;overflow:visible}
 @keyframes india-flag-wave{0%,100%{transform:perspective(90px) rotateY(-7deg) skewY(-1deg)}50%{transform:perspective(90px) rotateY(8deg) skewY(1deg)}}
 @media(prefers-reduced-motion:reduce){.logo .india-flag{animation:none;transform:none}}
+
+
+/* Live India date and time in the shared navigation */
+.live-clock{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:7px 11px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.035);font-variant-numeric:tabular-nums;line-height:1.2;flex:none}
+.live-clock-date{font-size:.78rem;color:var(--muted)}
+.live-clock-time{font-size:.9rem;font-weight:750;letter-spacing:.035em;color:#fff}
+.live-clock-zone{font-size:.66rem;font-weight:800;letter-spacing:.06em;color:var(--cyan)}
+@media(max-width:860px){.live-clock{margin-left:auto;padding:7px 9px;gap:6px}.live-clock-date{font-size:.72rem}.live-clock-time{font-size:.82rem}}
+@media(max-width:520px){.live-clock{padding:7px 8px}.live-clock-date{display:none}.live-clock-time{font-size:.82rem}}
+@media(max-width:360px){.live-clock{gap:4px;padding:6px}.live-clock-time{font-size:.76rem}.live-clock-zone{font-size:.6rem}}
+

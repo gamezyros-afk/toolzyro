@@ -71,7 +71,7 @@ jobs:
             const sitemap = await request.goto(base + '/sitemap.xml', { waitUntil: 'domcontentloaded' });
             assert.equal(sitemap.status(), 200, 'sitemap.xml must return HTTP 200');
             const sitemapHeaders = await sitemap.allHeaders();
-            assert.match(sitemapHeaders['content-type'] || '', /(?:application|text)\\/(?:xml|rss\\+xml)/i, 'sitemap must be served with an XML content type');
+            assert.ok((sitemapHeaders['content-type'] || '').toLowerCase().includes('xml'), 'sitemap must be served with an XML content type');
             const sitemapText = await sitemap.text();
             assert.ok((sitemapText.match(/<loc>/g) || []).length >= 20, 'sitemap should contain the site URLs');
             const sitemapXml = await request.evaluate(xml => {

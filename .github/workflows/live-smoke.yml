@@ -65,7 +65,7 @@ jobs:
             const home = await request.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
             assert.equal(home.status(), 200, 'homepage must return HTTP 200');
             const securityHeaders = await home.allHeaders();
-            for (const header of ['x-content-type-options', 'x-frame-options', 'referrer-policy', 'strict-transport-security', 'x-permitted-cross-domain-policies']) {
+            for (const header of ['x-content-type-options', 'x-frame-options', 'referrer-policy', 'strict-transport-security', 'x-permitted-cross-domain-policies', 'content-security-policy-report-only']) {
               assert.ok(securityHeaders[header], 'missing security header: ' + header);
             }
             const sitemap = await request.goto(base + '/sitemap.xml', { waitUntil: 'domcontentloaded' });

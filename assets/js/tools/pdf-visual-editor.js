@@ -14,19 +14,25 @@ function currentEdits(){return edits[pageIndex]||(edits[pageIndex]=[]);}
 function pdfPoint(x,y){const p=viewport.convertToPdfPoint(x,y);return {x:p[0],y:p[1]};}
 let viewport=null,baseCanvas=null,overlay=null,ctx=null,scale=1.35;
 async function openPdf(f){try{
-if(!window.pdfjsLib||!window.PDFLib)throw Error('PDF engine is still loading. Refresh and retry.');
+if(!window.pdfjsLib||!window.PDFLib)throw Error('PDF tools are still loading. Refresh the page and try again.');
 if(f.size>60*1024*1024)throw Error('PDF must be 60 MB or smaller.');
-stage.textContent='Opening PDF…';save.disabled=true;
-sourceBytes=await f.arrayBuffer();pdfDoc=await PDFLib.PDFDocument.load(sourceBytes.slice(0));pdfJsDoc=await pdfjsLib.getDocument({data:sourceBytes.slice(0)}).promise;
+if(f.type&&f.type!=='application/pdf'&&!/\\.pdf$/i.test(f.name))throw Error('Please choose a PDF file.');
+stage.textContent='Opening PDF…';save.disabled=true;pdfDoc=null;pdfJsDoc=null;sourceBytes=await f.arrayBuffer();
+if(!sourceBytes.byteLength)throw Error('The selected file is empty.');
+pdfJsDoc=await pdfjsLib.getDocument({data:sourceBytes.slice(0)}).promise;
 if(pdfJsDoc.numPages>100)throw Error('Maximum 100 pages in the visual editor.');
-pageIndex=0;edits=Array.from({length:pdfJsDoc.numPages},()=>[]);rotations=Array.from({length:pdfJsDoc.numPages},()=>0);await renderPage();save.disabled=false;
-}catch(e){stage.textContent='Could not open PDF: '+(e.message||e);label.textContent='PDF not loaded';}}
+try{pdfDoc=await PDFLib.PDFDocument.load(sourceBytes.slice(0),{ignoreEncryption:true,updateMetadata:false});}
+catch(parseError){pdfDoc=null;}
+pageIndex=0;edits=Array.from({length:pdfJsDoc.numPages},()=>[]);rotations=Array.from({length:pdfJsDoc.numPages},()=>0);await renderPage();save.disabled=!pdfDoc;
+}catch(e){pdfDoc=null;pdfJsDoc=null;save.disabled=true;stage.textContent='Could not open PDF: '+(e.message||e);label.textContent='PDF not loaded';}}
 file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(f)openPdf(f);});
 async function renderPage(){if(!pdfJsDoc)return;stage.textContent='Rendering page…';const page=await pdfJsDoc.getPage(pageIndex+1);viewport=page.getViewport({scale,rotation:rotations[pageIndex]});
 const wrap=document.createElement('div');wrap.className='ve-page-wrap';wrap.style.width=viewport.width+'px';wrap.style.maxWidth='100%';
 baseCanvas=document.createElement('canvas');baseCanvas.width=Math.ceil(viewport.width);baseCanvas.height=Math.ceil(viewport.height);baseCanvas.style.width=viewport.width+'px';baseCanvas.style.maxWidth='100%';
 await page.render({canvasContext:baseCanvas.getContext('2d'),viewport}).promise;
-overlay=document.createElement('canvas');overlay.id='ve-overlay';overlay.width=baseCanvas.width;overlay.height=baseCanvas.height;overlay.style.width=viewport.width+'px';overlay.style.maxWidth='100%';ctx=overlay.getContext('2d');wrap.append(baseCanvas,overlay);stage.replaceChildren(wrap);drawOverlay();label.textContent='Page '+(pageIndex+1)+' of '+pdfJsDoc.numPages; $('ve-prev').disabled=pageIndex===0;$('ve-next').disabled=pageIndex===pdfJsDoc.numPages-1;
+overlay=document.createElement('canvas');overlay.id='ve-overlay';overlay.width=baseCanvas.width;overlay.height=baseCanvas.height;overlay.style.width=viewport.width+'px';overlay.style.maxWidth='100%';ctx=overlay.getContext('2d');wrap.append(baseCanvas,overlay);stage.replaceChildren(wrap);
+if(!pdfDoc){const note=document.createElement('p');note.className='notice';note.style.lineHeight='1.4';note.textContent='This PDF can be previewed, but the editor cannot safely rewrite this file format. Download/editing is unavailable for this file.';stage.appendChild(note);}
+drawOverlay();label.textContent='Page '+(pageIndex+1)+' of '+pdfJsDoc.numPages; $('ve-prev').disabled=pageIndex===0;$('ve-next').disabled=pageIndex===pdfJsDoc.numPages-1;
 }
 function drawOverlay(){if(!ctx||!viewport)return;ctx.clearRect(0,0,overlay.width,overlay.height);for(const it of currentEdits()){
 const a=viewport.convertToViewportPoint(it.x,it.y);

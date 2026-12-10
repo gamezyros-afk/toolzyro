@@ -27,7 +27,7 @@
 <section class="tool-panel"><h2>Age Calculator</h2><p>Calculate your age from your date of birth.</p><label for="birth-date">Date of birth</label><input id="birth-date" type="date"><button class="btn btn-primary" id="age-calc" type="button">Calculate age</button><div class="tool-output" id="age-output" aria-live="polite"></div></section>
 </div></div></main>
 <footer class="site-footer"><div class="container"><div class="copyright"><span>© <span id="year">2026</span> Toolzyro. All rights reserved.</span><a href="../privacy-policy.html">Privacy Policy</a></div></div></footer>
-<script src="../assets/js/data.js" defer></script><script src="../assets/js/script.js" defer></script>
+<script src="../assets/js/script.js" defer></script>
 <script>
 (function(){'use strict';var $=function(id){return document.getElementById(id)},fmt=function(n){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n)},inr=function(n){return '₹'+fmt(n)},out=function(id,s){$(id).textContent=s};
 $('word-text').addEventListener('input',function(){var t=this.value.trim(),w=t?t.split(/\s+/).length:0,s=t?(t.match(/[.!?]+(?=\s|$)/g)||[]).length:0;out('wc-words',w);out('wc-chars',this.value.length);out('wc-sentences',s);out('wc-time',w?Math.max(1,Math.ceil(w/200))+' min':'0 min')});

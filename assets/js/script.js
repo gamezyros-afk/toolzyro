@@ -277,7 +277,8 @@
       clock.setAttribute('role', 'group');
       clock.setAttribute('aria-label', 'Current date and time in India');
       clock.innerHTML = '<span class="live-clock-date"></span><span class="live-clock-time"></span><span class="live-clock-zone">IST</span>';
-      nav.appendChild(clock);
+      var navToggle = TZ.$('.nav-toggle', nav);
+      if (navToggle) nav.insertBefore(clock, navToggle); else nav.appendChild(clock);
       var dateNode = TZ.$('.live-clock-date', clock);
       var timeNode = TZ.$('.live-clock-time', clock);
       var dateFormat = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });

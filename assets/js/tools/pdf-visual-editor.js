@@ -16,7 +16,7 @@ let viewport=null,baseCanvas=null,overlay=null,ctx=null,scale=1.35;
 async function openPdf(f){try{
 if(!window.pdfjsLib||!window.PDFLib)throw Error('PDF tools are still loading. Refresh the page and try again.');
 if(f.size>60*1024*1024)throw Error('PDF must be 60 MB or smaller.');
-if(f.type&&f.type!=='application/pdf'&&!/\\.pdf$/i.test(f.name))throw Error('Please choose a PDF file.');
+if(f.type&&f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name))throw Error('Please choose a PDF file.');
 stage.textContent='Opening PDF…';save.disabled=true;pdfDoc=null;pdfJsDoc=null;sourceBytes=await f.arrayBuffer();
 if(!sourceBytes.byteLength)throw Error('The selected file is empty.');
 pdfJsDoc=await pdfjsLib.getDocument({data:sourceBytes.slice(0)}).promise;

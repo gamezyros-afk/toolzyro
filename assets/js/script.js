@@ -291,15 +291,15 @@
       updateLiveClock();
       root.setInterval(updateLiveClock, 1000);
 
-      /* Small animated Spider-Man mascot beside the live clock. */
-      if (!TZ.$('.clock-spidey', nav)) {
-        var spidey = doc.createElement('span');
-        spidey.className = 'clock-spidey';
-        spidey.setAttribute('role', 'img');
-        spidey.setAttribute('aria-label', 'Animated Spider-Man mascot');
-        spidey.title = 'Friendly neighbourhood Spider-Man';
-        spidey.innerHTML = '<svg viewBox="0 0 48 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="spidey-web" d="M24 0V12M24 2L16 12M24 2L32 12"/><path class="spidey-line" d="M24 10L24 18"/><path class="spidey-arm" d="M17 27L7 36L3 31M31 27L41 36L45 31"/><path class="spidey-body" d="M17 25Q24 21 31 25L34 41L29 44H19L14 41Z"/><path class="spidey-leg" d="M19 41L15 52L9 54M29 41L33 52L39 54"/><path class="spidey-head" d="M24 9C15 9 11 16 12 23C13 30 18 34 24 34C30 34 35 30 36 23C37 16 33 9 24 9Z"/><path class="spidey-eye" d="M15 21Q19 16 22 21L20 26Q17 27 15 21ZM26 21Q29 16 33 21Q31 27 28 26Z"/><path class="spidey-mark" d="M24 28L21 31L24 30L27 31Z"/></svg>';
-        clock.insertAdjacentElement('afterend', spidey);
+      /* Playful Shin-chan-style comedy cartoon beside the live clock. */
+      if (!TZ.$('.clock-shinchan', nav)) {
+        var shinchan = doc.createElement('span');
+        shinchan.className = 'clock-shinchan';
+        shinchan.setAttribute('role', 'img');
+        shinchan.setAttribute('aria-label', 'Funny mischievous cartoon boy');
+        shinchan.title = 'Shin-chan comedy cartoon';
+        shinchan.innerHTML = '<svg viewBox="0 0 52 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="shin-hair" d="M8 22Q5 10 15 8L18 3L24 8L29 3L33 9Q45 8 45 22L42 29H10Z"/><path class="shin-ear" d="M10 25Q3 22 5 30Q7 35 12 32M42 25Q49 22 47 30Q45 35 40 32"/><path class="shin-face" d="M10 19Q11 10 26 10Q41 10 42 20L40 34Q37 44 26 45Q15 44 12 34Z"/><path class="shin-brow" d="M15 22L22 23M30 23L37 22"/><ellipse class="shin-eye" cx="19" cy="27" rx="2.1" ry="3"/><ellipse class="shin-eye" cx="33" cy="27" rx="2.1" ry="3"/><path class="shin-cheek" d="M13 33Q17 36 21 33M31 33Q35 36 39 33"/><path class="shin-mouth" d="M21 36Q26 42 32 35Q28 44 21 36Z"/><path class="shin-neck" d="M22 43V47H30V43"/><path class="shin-shirt" d="M15 46Q26 43 37 46L43 57H9Z"/><path class="shin-shirt-mark" d="M19 49L26 53L33 49"/><path class="shin-arm" d="M12 48L5 54M40 48L47 54"/></svg>';
+        clock.insertAdjacentElement('afterend', shinchan);
       }
     }
     /* Reveal animations are disabled in the performance stylesheet.
